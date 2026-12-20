@@ -91,8 +91,16 @@ export class DateSelectionMenuComponent implements OnInit {
   }
 
   protected setQuickDate(daysOffset: number) {
-    this.startDate = DateTime.now().plus({ days: daysOffset }).startOf('day');
+    this.startDate = this.keepTime(
+      DateTime.now().plus({ days: daysOffset }).startOf('day'),
+      this.startDate
+    );
     this.populateDefaultEndDate();
+  }
+
+  private keepTime(day: DateTime, previous: DateTime | null): DateTime {
+    if (!this.timeIsSet || !previous) return day;
+    return day.set({ hour: previous.hour, minute: previous.minute });
   }
 
   protected startJSDate: Date | null = null;
@@ -104,17 +112,21 @@ export class DateSelectionMenuComponent implements OnInit {
   }
 
   protected onStartDateChange(date: Date | null) {
-    this.startDate = date ? DateTime.fromJSDate(date).startOf('day') : null;
+    this.startDate = date
+      ? this.keepTime(DateTime.fromJSDate(date).startOf('day'), this.startDate)
+      : null;
     this.populateDefaultEndDate();
   }
 
   protected onStartDateChangeFromCalendar(date: DateTime | null) {
-    this.startDate = date ? date.startOf('day') : null;
+    this.startDate = date ? this.keepTime(date.startOf('day'), this.startDate) : null;
     this.populateDefaultEndDate();
   }
 
   protected onEndDateChange(date: Date | null) {
-    this.endDate = date ? DateTime.fromJSDate(date).startOf('day') : null;
+    this.endDate = date
+      ? this.keepTime(DateTime.fromJSDate(date).startOf('day'), this.endDate)
+      : null;
     this.syncJSDates();
   }
 
@@ -175,6 +187,9 @@ export class DateSelectionMenuComponent implements OnInit {
           month: this.startDate.month,
           day: this.startDate.day,
         });
+      }
+      if (this.endDate.toMillis() <= this.startDate.toMillis()) {
+        this.endDate = this.startDate.plus({ hours: 1 });
       }
     } else {
       this.endDate = this.startDate.startOf('day');
