@@ -1,0 +1,24 @@
+<lib-sleek-button
+  icon="calendar_today"
+  [label]="buttonText"
+  (click)="isDateMenuOpen = !isDateMenuOpen"
+  cdkOverlayOrigin
+  #dateMenuTrigger="cdkOverlayOrigin"
+></lib-sleek-button>
+
+<!-- Overlay for Date Selection Menu -->
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="dateMenuTrigger"
+  [cdkConnectedOverlayOpen]="isDateMenuOpen"
+  (backdropClick)="isDateMenuOpen = false"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+>
+  <lib-date-selection-menu
+    [initialStartDate]="startDate"
+    [initialEndDate]="endDate"
+    [isAllDay]="isAllDay"
+    (selectionChange)="onSelectionChange($event)"
+  ></lib-date-selection-menu>
+</ng-template>

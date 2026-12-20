@@ -1,0 +1,25 @@
+@if (variant === 'primary') {
+  <button
+    mat-flat-button
+    type="button"
+    class="sleek-btn sleek-btn--primary"
+    color="primary"
+    [class.icon-only]="icon && !label"
+  >
+    @if (icon) {
+      <mat-icon [style.color]="iconColor">{{ icon }}</mat-icon>
+    }
+    @if (label) {
+      {{ label }}
+    }
+  </button>
+} @else {
+  <button mat-stroked-button type="button" class="sleek-btn" [class.icon-only]="icon && !label">
+    @if (icon) {
+      <mat-icon [style.color]="iconColor">{{ icon }}</mat-icon>
+    }
+    @if (label) {
+      {{ label }}
+    }
+  </button>
+}

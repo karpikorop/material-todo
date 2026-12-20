@@ -1,0 +1,19 @@
+<lib-sleek-button
+  icon="flag_2"
+  [label]="text"
+  [iconColor]="iconColor"
+  [matMenuTriggerFor]="priorityMenu"
+></lib-sleek-button>
+
+<mat-menu #priorityMenu="matMenu">
+  <button mat-menu-item (click)="setPriority(null)"><mat-icon>flag</mat-icon> None</button>
+  <button mat-menu-item (click)="setPriority('low')">
+    <mat-icon class="priority-low">flag_2</mat-icon> Low
+  </button>
+  <button mat-menu-item (click)="setPriority('medium')">
+    <mat-icon class="priority-medium">flag_2</mat-icon> Medium
+  </button>
+  <button mat-menu-item (click)="setPriority('high')">
+    <mat-icon class="priority-high">flag_2</mat-icon> High
+  </button>
+</mat-menu>

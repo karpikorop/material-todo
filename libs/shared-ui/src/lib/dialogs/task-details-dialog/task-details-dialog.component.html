@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>Task Details</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="taskForm" class="task-form">
+    <mat-form-field appearance="outline" class="full-width no-label-field">
+      <input
+        matInput
+        formControlName="title"
+        placeholder="What needs to be done?"
+        cdkFocusInitial
+      />
+      @if (taskForm.get('title')?.hasError('required')) {
+        <mat-error>Title is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width no-label-field">
+      <textarea
+        matInput
+        formControlName="description"
+        rows="3"
+        placeholder="Add more details..."
+      ></textarea>
+    </mat-form-field>
+    <!-- Sleek date/time/priority row -->
+    <div class="extra-fields-row">
+      <!-- Date/Time Selection Button Wrapper -->
+      <lib-date-button
+        [startDate]="taskForm.value.startDate"
+        [endDate]="taskForm.value.endDate"
+        [isAllDay]="taskForm.value.isAllDay"
+        (selectionChange)="onDateSelectionChange($event)"
+      ></lib-date-button>
+
+      <!-- Priority Button Wrapper -->
+      <lib-priority-button
+        [priority]="taskForm.value.priority"
+        (priorityChange)="setPriority($event)"
+      ></lib-priority-button>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-flat-button color="primary" [disabled]="taskForm.invalid" (click)="onSave()">
+    Save Task
+  </button>
+</mat-dialog-actions>

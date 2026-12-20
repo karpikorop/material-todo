@@ -1,0 +1,90 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+
+<!--
+  The whole .time-btn is clickable via openWithEdit.
+  Individual children that need different behavior use stopPropagation.
+-->
+<div
+  class="time-btn"
+  #trigger
+  cdkOverlayOrigin
+  #overlayOrigin="cdkOverlayOrigin"
+  [class.open]="isOpen()"
+  [class.has-value]="hasValue"
+  (click)="openWithEdit($event)"
+>
+  <mat-icon class="time-icon">schedule</mat-icon>
+
+  <!-- State 1: no value, not editing → just the label -->
+  @if (!hasValue && activeSegment() === null) {
+    <span class="label-text">{{ label() }}</span>
+  }
+
+  <!-- State 2+3: editing OR has value → show HH:MM segments -->
+  @if (hasValue || activeSegment() !== null) {
+    <div class="time-segments">
+      <span
+        #hoursSpan
+        class="segment"
+        [class.active]="activeSegment() === 'hours'"
+        tabindex="0"
+        (click)="focusSegment('hours', $event)"
+        (keydown)="onSegmentKeydown($event)"
+        >{{ hoursDisplay() }}</span
+      >
+      <span class="colon">:</span>
+      <span
+        #minutesSpan
+        class="segment"
+        [class.active]="activeSegment() === 'minutes'"
+        tabindex="0"
+        (click)="focusSegment('minutes', $event)"
+        (keydown)="onSegmentKeydown($event)"
+        >{{ minutesDisplay() }}</span
+      >
+    </div>
+
+    @if (hasValue) {
+      <span class="divider"></span>
+      <button
+        class="icon-btn"
+        type="button"
+        (click)="clearValue($event)"
+        tabindex="-1"
+        aria-label="Clear time"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+  }
+</div>
+
+<!--
+  CDK ConnectedOverlay: renders the panel in a CDK overlay container
+  appended directly to <body>, so it is never clipped by any parent overflow.
+-->
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="overlayOrigin"
+  [cdkConnectedOverlayOpen]="isOpen()"
+  [cdkConnectedOverlayPositions]="[
+    { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 6 },
+    { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -6 },
+  ]"
+  (detach)="deactivate()"
+>
+  <div class="time-panel mat-elevation-z4" role="listbox">
+    @for (option of timeOptions; track option) {
+      <div
+        class="time-option"
+        role="option"
+        [attr.aria-selected]="isSelected(option)"
+        [class.selected]="isSelected(option)"
+        (click)="selectOption(option)"
+      >
+        {{ option }}
+      </div>
+    }
+  </div>
+</ng-template>

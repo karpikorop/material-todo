@@ -41,6 +41,14 @@ $dark-theme: mat.define-theme(
   )
 );
 
+:root {
+  --complimentary-yellow: #ffbe0b;
+  --complimentary-red: #c03221;
+  --complimentary-orange: #fa824c;
+  --complimentary-green: #27ae60;
+  --complimentary-blue: #3175e2;
+}
+
 html {
   @include mat.all-component-themes($light-theme);
   @include mat.system-level-colors($light-theme);

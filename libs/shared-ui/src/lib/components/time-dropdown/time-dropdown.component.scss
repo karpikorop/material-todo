@@ -1,0 +1,174 @@
+:host {
+  display: flex;
+  position: relative;
+}
+
+.time-btn {
+  font-size: 13px;
+  border-radius: 1em;
+  height: 2.5em;
+  min-width: 7.5em;
+  width: 100%;
+  padding: 0 0.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1;
+  color: var(--mat-sys-on-surface-variant);
+  border: 1px solid var(--mat-sys-outline-variant);
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 100ms ease,
+    border-color 100ms ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: var(--mat-sys-surface-container-high);
+    border-color: var(--mat-sys-outline);
+  }
+
+  &.open {
+    border-color: var(--mat-sys-primary);
+  }
+
+  // Shared mat-icon normalization — same pattern as sleek-button
+  ::ng-deep .mat-icon {
+    font-size: 1.2em;
+    width: 1.2em;
+    height: 1.2em;
+    line-height: 1;
+    margin: 0;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.time-icon {
+  color: var(--mat-sys-on-surface-variant);
+  flex-shrink: 0;
+}
+
+.label-text {
+  font-size: 13px;
+  color: var(--mat-sys-on-surface-variant);
+  line-height: 1;
+}
+
+// ─── Segmented input ──────────────────────────────────────────────────────────
+
+.time-segments {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.segment {
+  font-size: 13px;
+  font-family: 'Roboto Mono', monospace, inherit;
+  color: var(--mat-sys-on-surface);
+  border-radius: 3px;
+  padding: 1px 3px;
+  min-width: 1.8em;
+  text-align: center;
+  cursor: text;
+  outline: none;
+  line-height: 1;
+  letter-spacing: 0.02em;
+
+  &:hover:not(.active) {
+    background-color: var(--mat-sys-surface-container-high);
+  }
+
+  &.active {
+    background-color: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+    box-shadow: 0 0 0 2px var(--mat-sys-primary);
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 1.2em;
+  background: var(--mat-sys-outline-variant);
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+// ─── Icon buttons ─────────────────────────────────────────────────────────────
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--mat-sys-on-surface-variant);
+  border-radius: 50%;
+  width: 1.6em;
+  height: 1.6em;
+  flex-shrink: 0;
+  outline: none;
+  transition: background-color 100ms ease;
+
+  &:hover {
+    background-color: var(--mat-sys-surface-container-highest);
+    color: var(--mat-sys-on-surface);
+  }
+}
+
+// ─── Dropdown panel (rendered by CDK Overlay outside component scope) ────────
+// ::ng-deep is required because the panel DOM lives in .cdk-overlay-container
+// which is appended to <body>, outside Angular's component encapsulation.
+
+::ng-deep .time-panel {
+  min-width: 120px;
+  max-height: 200px;
+  overflow-y: auto;
+
+  // Hide scrollbar cross-browser
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  background-color: var(--mat-sys-surface-container);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  box-shadow:
+    0 8px 16px -2px rgba(0, 0, 0, 0.12),
+    0 4px 8px -2px rgba(0, 0, 0, 0.08);
+}
+
+::ng-deep .time-option {
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--mat-sys-on-surface);
+  font-variant-numeric: tabular-nums;
+
+  &:hover {
+    background-color: var(--mat-sys-surface-container-high);
+  }
+
+  &.selected {
+    background-color: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+    font-weight: 500;
+  }
+
+  &:first-child {
+    border-radius: 8px 8px 0 0;
+  }
+
+  &:last-child {
+    border-radius: 0 0 8px 8px;
+  }
+}
