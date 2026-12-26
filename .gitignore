@@ -59,3 +59,7 @@ firebase.config.ts
 *.tfstate.backup
 *.tfvars
 .terraform.lock.hcl
+
+.claude/worktrees
+.nx/polygraph
+.nx/self-healing
