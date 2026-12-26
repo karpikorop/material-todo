@@ -47,7 +47,7 @@ export class TodoItemComponent {
     }
     if (this.todo.isAllDay === false) {
       text += `, ${start.toFormat('HH:mm')}`;
-      if (end && !end.equals(start)) {
+      if (end && !end.hasSame(start, 'minute')) {
         text += ` - ${end.toFormat('HH:mm')}`;
       }
     }
