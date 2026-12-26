@@ -6,3 +6,5 @@
 .angular
 node_modules
 tmp
+
+.nx/self-healing

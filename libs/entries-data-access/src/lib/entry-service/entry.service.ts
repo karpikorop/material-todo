@@ -4,6 +4,7 @@ import {
   collection,
   collectionData,
   deleteDoc,
+  deleteField,
   doc,
   Firestore,
   orderBy,
@@ -73,7 +74,7 @@ export class EntryService {
    * Updates an existing task.
    * @param userId - Current user's ID
    * @param todoId - ID of the task to update
-   * @param data - Object with fields to update
+   * @param data - Object with fields to update. Fields set to `undefined` are removed.
    */
   async updateTodo(
     userId: string,
@@ -81,8 +82,11 @@ export class EntryService {
     data: Partial<Omit<Task, 'id' | 'userId'>>
   ): Promise<void> {
     const todoRef = doc(this.firestore, `${getEntriesCollectionPath(userId)}/${todoId}`);
+    const fields = Object.fromEntries(
+      Object.entries(data).map(([key, value]) => [key, value === undefined ? deleteField() : value])
+    );
     return updateDoc(todoRef, {
-      ...data,
+      ...fields,
       updatedAt: Date.now(),
     });
   }
