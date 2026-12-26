@@ -95,11 +95,6 @@ export class TaskDetailsDialogComponent implements OnInit {
         ...this.data,
       });
     }
-
-    // Default priority to LOW if not provided, or leave as null.
-    if (!this.taskForm.get('priority')?.value) {
-      this.taskForm.patchValue({ priority: TaskPriority.LOW });
-    }
   }
 
   onSave(): void {
