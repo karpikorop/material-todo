@@ -10,16 +10,16 @@
 
     <span class="title">{{ todo.title }}</span>
 
+    @if (priorityColor) {
+      <mat-icon class="priority-flag" [style.color]="priorityColor">flag_2</mat-icon>
+    }
     @if (todo.startTime) {
-      <span class="due-date">{{ todo.startTime }}</span>
+      <span class="due-date">{{ dateText }}</span>
     }
     @if (isHovered()) {
       <div class="actions">
         <button mat-icon-button matTooltip="Edit task" (click)="onEdit()">
           <mat-icon>edit</mat-icon>
-        </button>
-        <button mat-icon-button matTooltip="Set due date" (click)="onSetTime()">
-          <mat-icon>event</mat-icon>
         </button>
         <button mat-icon-button matTooltip="Delete task" color="warn" (click)="onDelete()">
           <mat-icon>delete</mat-icon>
