@@ -1,0 +1,107 @@
+<div class="calendar-menu-container">
+  <mat-tab-group [(selectedIndex)]="activeTabIndex">
+    <!-- DUE DATE TAB -->
+    <mat-tab label="Due Date">
+      <div class="tab-content">
+        <!-- Quick Select Icons -->
+        <div class="quick-select-row">
+          <button mat-icon-button matTooltip="Today" (click)="setQuickDate(0)">
+            <mat-icon>light_mode</mat-icon>
+          </button>
+          <button mat-icon-button matTooltip="Tomorrow" (click)="setQuickDate(1)">
+            <mat-icon>wb_twilight</mat-icon>
+          </button>
+          <button mat-icon-button matTooltip="Next week" (click)="setQuickDate(7)">
+            <mat-icon>event_upcoming</mat-icon>
+          </button>
+        </div>
+
+        <!-- Inline Calendar -->
+        <lib-sleek-calendar
+          class="border-grey rounded-xl"
+          [selected]="startDate"
+          (selectedChange)="onStartDateChangeFromCalendar($event)"
+        ></lib-sleek-calendar>
+
+        <!-- Time Row -->
+        <div class="time-row" [class.active-time]="timeIsSet">
+          <lib-time-dropdown
+            class="w-full"
+            [time]="startTimeString"
+            (timeChange)="onStartTimeChange($event)"
+            label="Select Time"
+          ></lib-time-dropdown>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-row">
+          <lib-sleek-button label="Clear" icon="close" (click)="clear()"></lib-sleek-button>
+          <lib-sleek-button
+            label="Save"
+            icon="check"
+            [variant]="'primary'"
+            (click)="save()"
+          ></lib-sleek-button>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- DATE RANGE TAB -->
+    <mat-tab label="Date Range">
+      <div class="tab-content duration-tab">
+        <div class="duration-row">
+          <span class="label">Start</span>
+          <div class="duration-inputs">
+            <input
+              matInput
+              [matDatepicker]="startPicker"
+              placeholder="Date"
+              [ngModel]="startJSDate"
+              (ngModelChange)="onStartDateChange($event)"
+              readonly
+              (click)="startPicker.open()"
+            />
+            <lib-time-dropdown
+              [time]="startTimeString"
+              (timeChange)="onStartTimeChange($event)"
+              label="Time"
+            ></lib-time-dropdown>
+          </div>
+          <mat-datepicker #startPicker panelClass="sleek-datepicker"></mat-datepicker>
+        </div>
+
+        <div class="duration-row mt-2">
+          <span class="label">End</span>
+          <div class="duration-inputs">
+            <input
+              matInput
+              [matDatepicker]="endPicker"
+              placeholder="Date"
+              [ngModel]="endJSDate"
+              (ngModelChange)="onEndDateChange($event)"
+              readonly
+              (click)="endPicker.open()"
+            />
+            <lib-time-dropdown
+              [time]="endTimeString"
+              (timeChange)="onEndTimeChange($event)"
+              label="Time"
+            ></lib-time-dropdown>
+          </div>
+          <mat-datepicker #endPicker panelClass="sleek-datepicker"></mat-datepicker>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-row mt-3">
+          <lib-sleek-button label="Clear" icon="close" (click)="clear()"></lib-sleek-button>
+          <lib-sleek-button
+            label="Save"
+            icon="check"
+            [variant]="'primary'"
+            (click)="save()"
+          ></lib-sleek-button>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

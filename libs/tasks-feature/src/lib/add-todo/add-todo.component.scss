@@ -1,8 +1,15 @@
 .add-todo-form {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   padding: 8px 16px;
   gap: 8px;
+}
+
+.main-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
 }
 
 .task-input {
@@ -22,4 +29,60 @@
   display: grid;
   grid-template-columns: auto auto;
   gap: 8px;
+  justify-items: end;
+}
+
+.extra-fields-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sleek-btn {
+  border-radius: 16px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #5f6368;
+  border: 1px solid #dadce0;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
+  }
+
+  /* Override internal MDC button padding to fit our custom content */
+  ::ng-deep .mdc-button__label {
+    display: flex;
+    align-items: center;
+  }
+
+  &:hover {
+    background-color: #f8f9fa;
+  }
+
+  &.date-btn {
+    min-width: 80px;
+  }
+}
+
+::ng-deep .cdk-overlay-transparent-backdrop {
+  background: transparent !important;
+}
+
+.priority-high {
+  color: #d93025;
+}
+.priority-medium {
+  color: #f29900;
+}
+.priority-low {
+  color: #1a73e8;
 }

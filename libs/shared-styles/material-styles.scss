@@ -73,3 +73,43 @@
     opacity: 0.38 !important;
   }
 }
+
+.mat-mdc-tab-body-content {
+  overflow: hidden !important;
+}
+
+// DATEPICKER
+.mat-datepicker-content .mat-calendar {
+  height: auto !important;
+}
+.sleek-datepicker {
+  .mat-calendar-header {
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+    padding: 0 8px;
+  }
+
+  .mat-calendar {
+    height: 200px !important;
+  }
+
+  .mat-datepicker-content .mat-calendar {
+    width: 100px !important;
+    height: 200px !important;
+  }
+
+  .mat-calendar-controls {
+    margin: 4px 0;
+  }
+
+  .mat-calendar-content {
+    padding: 8px;
+  }
+
+  .mat-calendar-body-label {
+    display: none;
+  }
+
+  thead {
+    display: none;
+  }
+}

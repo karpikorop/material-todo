@@ -1,0 +1,125 @@
+.calendar-menu-container {
+  width: 320px;
+  background-color: var(--mat-sys-surface-container);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.tab-content {
+  padding: 16px;
+  max-height: 700px; /* or a sane value */
+  overflow-y: auto;
+
+  /* Clean Scrollbars */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--mat-sys-outline-variant);
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--mat-sys-outline);
+  }
+}
+
+.quick-select-row {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 8px;
+
+  .mdc-icon-button {
+    color: var(--mat-sys-on-surface-variant);
+    &:hover {
+      background-color: var(--mat-sys-surface-container-high);
+      color: var(--mat-sys-primary);
+    }
+  }
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border-radius: 8px;
+  margin-top: 8px;
+  color: var(--mat-sys-on-surface-variant);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  &.active-time {
+    background-color: var(--mat-sys-surface-container);
+    color: var(--mat-sys-primary);
+  }
+
+  mat-icon {
+    margin-right: 12px;
+  }
+}
+
+.duration-tab {
+  padding: 24px 16px;
+}
+
+.mt-2 {
+  margin-top: 16px;
+}
+.mt-3 {
+  margin-top: 24px;
+}
+
+.action-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.duration-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+
+  .label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mat-sys-on-surface-variant);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .duration-inputs {
+    display: flex;
+    gap: 8px;
+
+    input {
+      flex: 0 0 100px;
+      min-width: 0;
+      padding: 10px 8px;
+      background-color: var(--mat-sys-surface);
+      border: 1px solid var(--mat-sys-outline-variant);
+      border-radius: 8px; /* matched to time dropdown */
+      font-size: 14px;
+      color: var(--mat-sys-on-surface);
+      outline: none;
+      transition: border-color 0.2s;
+      cursor: pointer;
+      height: 36px; /* Matched to time dropdown */
+      box-sizing: border-box;
+
+      &:focus {
+        border-color: var(--mat-sys-primary);
+      }
+    }
+
+    lib-time-dropdown {
+      flex: 0.7;
+    }
+  }
+}

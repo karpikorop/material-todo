@@ -1,37 +1,55 @@
 <form [formGroup]="addTodoForm" (ngSubmit)="onSubmit()" class="add-todo-form">
-  <input
-    #taskInput
-    class="task-input"
-    formControlName="title"
-    placeholder="Add a new task..."
-    autocomplete="off"
-  />
+  <div class="main-input-row">
+    <input
+      #taskInput
+      class="task-input"
+      formControlName="title"
+      placeholder="Add a new task..."
+      autocomplete="off"
+    />
 
-  <div class="action-buttons">
-    @if (isMobileView()) {
-      <button
-        matButton="filled"
-        type="submit"
-        [disabled]="addTodoForm.invalid"
-        matTooltip="Add task"
-      >
-        Add
+    <div class="action-buttons">
+      @if (isMobileView()) {
+        <button
+          matButton="filled"
+          type="submit"
+          [disabled]="addTodoForm.invalid"
+          matTooltip="Add task"
+        >
+          Add
+        </button>
+      } @else {
+        <button
+          matButton="filled"
+          type="submit"
+          [disabled]="addTodoForm.invalid"
+          matTooltip="Add task"
+        >
+          <span>Add Task</span>
+          <mat-icon>add</mat-icon>
+        </button>
+      }
+
+      <button mat-icon-button type="button" matTooltip="Add details" (click)="openDetailsDialog()">
+        <mat-icon>edit_note</mat-icon>
       </button>
-    } @else {
-      <button
-        matButton="filled"
-        type="submit"
-        [disabled]="addTodoForm.invalid"
-        matTooltip="Add task"
-      >
-        <span>Add Task</span>
+    </div>
+  </div>
 
-        <mat-icon>add</mat-icon>
-      </button>
-    }
+  <!-- Sleek date/time/priority row -->
+  <div class="extra-fields-row">
+    <!-- Date/Time Selection Button Wrapper -->
+    <lib-date-button
+      [startDate]="addTodoForm.value.startDate"
+      [endDate]="addTodoForm.value.endDate"
+      [isAllDay]="addTodoForm.value.isAllDay"
+      (selectionChange)="onDateSelectionChange($event)"
+    ></lib-date-button>
 
-    <button mat-icon-button type="button" matTooltip="Add details" (click)="openDetailsDialog()">
-      <mat-icon>edit_note</mat-icon>
-    </button>
+    <!-- Priority Button Wrapper -->
+    <lib-priority-button
+      [priority]="addTodoForm.value.priority"
+      (priorityChange)="setPriority($event)"
+    ></lib-priority-button>
   </div>
 </form>

@@ -1,0 +1,10 @@
+// Priority colours — used in the mat-menu items only
+.priority-high {
+  color: var(--complimentary-red) !important;
+}
+.priority-medium {
+  color: var(--complimentary-yellow) !important;
+}
+.priority-low {
+  color: var(--complimentary-blue) !important;
+}

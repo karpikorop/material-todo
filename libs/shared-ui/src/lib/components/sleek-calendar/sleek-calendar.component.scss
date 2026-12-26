@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.calendar-wrapper {
+  ::ng-deep thead {
+    display: none;
+  }
+
+  ::ng-deep .mat-calendar-header {
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+    padding: 0 8px;
+  }
+
+  ::ng-deep .mat-calendar-controls {
+    margin: 4px 0;
+  }
+
+  ::ng-deep .mat-calendar-body-label {
+    display: none;
+  }
+
+  ::ng-deep .mat-calendar-content {
+    padding: 8px;
+  }
+}

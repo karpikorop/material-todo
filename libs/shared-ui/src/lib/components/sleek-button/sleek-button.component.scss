@@ -1,0 +1,51 @@
+:host {
+  display: inline-flex;
+}
+
+.sleek-btn {
+  font-size: 13px;
+  border-radius: 1em;
+  height: 2.5em;
+  padding: 0 1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  line-height: 1;
+  color: var(--mat-sys-on-surface-variant);
+  border: 1px solid var(--mat-sys-outline-variant);
+  transition:
+    background-color 100ms ease,
+    border-color 100ms ease;
+
+  &.icon-only {
+    padding: 0;
+    gap: 0;
+  }
+
+  &:hover {
+    background-color: var(--mat-sys-surface-container-high);
+    border-color: var(--mat-sys-outline);
+  }
+
+  ::ng-deep .mat-icon {
+    font-size: 1.2em;
+    line-height: 1;
+    margin: 0;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &.sleek-btn--primary {
+    color: var(--mat-sys-on-primary);
+    border: none;
+
+    &:hover {
+      background-color: var(--mat-sys-primary);
+      filter: brightness(1.1);
+      border-color: transparent;
+    }
+  }
+}
